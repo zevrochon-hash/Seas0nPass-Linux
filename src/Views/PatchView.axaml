@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Seas0nPass.ViewModels"
+             x:Class="Seas0nPass.Views.PatchView"
+             x:DataType="vm:PatchViewModel">
+
+    <Design.DataContext>
+        <vm:PatchViewModel />
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <StackPanel Margin="{DynamicResource DefaultMargin}" Spacing="16">
+            <!-- Header -->
+            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                <Button Content="← Back" Command="{Binding DataContext.GoToStart, RelativeSource={RelativeSource AncestorType=Window}}" Classes="Secondary" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Patching Firmware" Classes="Heading" />
+                    <TextBlock Text="{Binding SelectedFirmware.DisplayName}" Classes="Secondary" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Progress -->
+            <Border Classes="Card" IsVisible="{Binding IsPatching}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Patching Progress" Classes="Heading" />
+                    <ProgressBar Value="{Binding ProgressValue}" Minimum="0" Maximum="100" Height="12" />
+                    <TextBlock Text="{Binding CurrentOperation}" Classes="Secondary" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding StatusMessage}" Classes="Secondary" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <!-- Complete -->
+            <Border Classes="Card" IsVisible="{Binding PatchComplete}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="✓ Patch Complete!" Classes="Heading" Foreground="{DynamicResource SuccessColor}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding PatchedFilePath, StringFormat='Saved to: {0}'}" Classes="Secondary" TextWrapping="Wrap" HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12">
+                        <Button Content="Continue to DFU Mode" Command="{Binding DataContext.NavigateToDFU, RelativeSource={RelativeSource AncestorType=Window}}" Classes="Primary" MinWidth="180" />
+                        <Button Content="Open Folder" Command="{Binding OpenOutputFolder}" Classes="Secondary" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Ready to start -->
+            <Border Classes="Card" IsVisible="{Binding IsPatching, Converter={x:Static conv:InverseBoolConverter.Instance}}" IsVisible="{Binding PatchComplete, Converter={x:Static conv:InverseBoolConverter.Instance}}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Ready to Patch" Classes="Heading" HorizontalAlignment="Center" />
+                    <TextBlock Text="Click 'Start Patch' to create the jailbroken IPSW" Classes="Secondary" TextWrapping="Wrap" HorizontalAlignment="Center" />
+                    <Button Content="Start Patch" Command="{Binding StartPatchAsync}" Classes="Primary" HorizontalAlignment="Center" MinWidth="150" />
+                </StackPanel>
+            </Border>
+
+            <!-- Back button -->
+            <Button Content="← Back to Start" Command="{Binding DataContext.GoToStart, RelativeSource={RelativeSource AncestorType=Window}}" Classes="Secondary" HorizontalAlignment="Center" Margin="0,16,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

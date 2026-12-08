@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Seas0nPass.ViewModels"
+             x:Class="Seas0nPass.Views.DFUView"
+             x:DataType="vm:DFUViewModel">
+
+    <Design.DataContext>
+        <vm:DFUViewModel />
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <StackPanel Margin="{DynamicResource DefaultMargin}" Spacing="16">
+            <!-- Header -->
+            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                <Button Content="← Back" Command="{Binding DataContext.GoToStart, RelativeSource={RelativeSource AncestorType=Window}}" Classes="Secondary" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="DFU Mode &amp; Restore" Classes="Heading" />
+                    <TextBlock Text="Put your Apple TV 2G into DFU mode and restore the patched IPSW" Classes="Secondary" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Instructions -->
+            <Border Classes="Card">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="How to Enter DFU Mode:" Classes="Heading" />
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="1. Connect Apple TV to power and USB" Classes="Body" />
+                        <TextBlock Text="2. Hold MENU + PLAY/PAUSE on aluminum remote for 7 seconds" Classes="Body" />
+                        <TextBlock Text="3. Release when light flashes rapidly (DFU mode)" Classes="Body" />
+                        <TextBlock Text="4. Click 'Enter DFU Mode' below" Classes="Body" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Status -->
+            <Border Classes="Card">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Device Status" Classes="Heading" />
+                    <TextBlock Text="{Binding DeviceStatus}" Classes="Body" TextWrapping="Wrap" />
+                    
+                    <ProgressBar Value="{Binding ProgressValue}" Minimum="0" Maximum="100" Height="12" IsVisible="{Binding IsInDFUMode}" />
+                    
+                    <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                        <Button Content="Enter DFU Mode" Command="{Binding EnterDFUModeAsync}" Classes="Primary" IsEnabled="{Binding IsInDFUMode, Converter={x:Static conv:InverseBoolConverter.Instance}}" MinWidth="150" />
+                        <Button Content="Check libimobiledevice" Command="{Binding CheckITunesAsync}" Classes="Secondary" MinWidth="150" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Restore -->
+            <Border Classes="Card" IsVisible="{Binding IsInDFUMode}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Restore Patched IPSW" Classes="Heading" />
+                    <StackPanel Spacing="8" IsVisible="{Binding IsRestoring}">
+                        <ProgressBar Value="{Binding ProgressValue}" Minimum="0" Maximum="100" Height="12" />
+                        <TextBlock Text="{Binding StatusMessage}" Classes="Secondary" HorizontalAlignment="Center" />
+                    </StackPanel>
+                    
+                    <StackPanel Spacing="8" IsVisible="{Binding RestoreComplete}">
+                        <TextBlock Text="✓ Restore Complete!" Classes="Heading" Foreground="{DynamicResource SuccessColor}" HorizontalAlignment="Center" />
+                        <TextBlock Text="Your Apple TV has been jailbroken!" Classes="Body" HorizontalAlignment="Center" TextWrapping="Wrap" />
+                    </StackPanel>
+                    
+                    <StackPanel Spacing="8" IsVisible="{Binding IsRestoring, Converter={x:Static conv:InverseBoolConverter.Instance}}" IsVisible="{Binding RestoreComplete, Converter={x:Static conv:InverseBoolConverter.Instance}}">
+                        <Button Content="Start Restore" Command="{Binding StartRestoreAsync}" Classes="Primary" MinWidth="150" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Tether Button -->
+            <Border Classes="Card" IsVisible="{Binding ShowTetherButton}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="This firmware requires a tethered boot." Classes="Body" TextWrapping="Wrap" HorizontalAlignment="Center" />
+                    <Button Content="Perform Tethered Boot" Command="{Binding GoToTether}" Classes="Primary" HorizontalAlignment="Center" MinWidth="200" />
+                </StackPanel>
+            </Border>
+
+            <!-- Back button -->
+            <Button Content="← Back to Start" Command="{Binding GoToStart}" Classes="Secondary" HorizontalAlignment="Center" Margin="0,16,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

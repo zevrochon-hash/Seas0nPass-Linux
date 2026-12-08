@@ -1,0 +1,26 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="128" cy="128" r="120" fill="#0078D7"/>
+  
+  <!-- Apple TV silhouette -->
+  <g transform="translate(128, 128)">
+    <!-- Main body -->
+    <rect x="-50" y="-30" width="100" height="60" rx="8" fill="white" opacity="0.9"/>
+    
+    <!-- Screen -->
+    <rect x="-40" y="-20" width="80" height="40" rx="4" fill="#0078D7"/>
+    
+    <!-- LED indicator -->
+    <circle cx="0" cy="35" r="6" fill="#107C10"/>
+    
+    <!-- Ports at bottom -->
+    <rect x="-25" y="32" width="12" height="8" rx="2" fill="#CCCCCC"/>
+    <rect x="13" y="32" width="12" height="8" rx="2" fill="#CCCCCC"/>
+    
+    <!-- "TV" text on screen -->
+    <text x="0" y="8" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="middle">TV</text>
+  </g>
+  
+  <!-- "2G" badge -->
+  <text x="128" y="220" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">Apple TV 2G</text>
+</svg>

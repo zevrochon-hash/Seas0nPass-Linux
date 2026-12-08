@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Seas0nPass.ViewModels"
+        xmlns:views="using:Seas0nPass.Views"
+        xmlns:conv="using:Seas0nPass.Converters"
+        x:Class="Seas0nPass.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Seas0nPass - Apple TV 2G Jailbreak Tool"
+        Width="600"
+        Height="500"
+        MinWidth="550"
+        MinHeight="450"
+        WindowStartupLocation="CenterScreen"
+        Icon="/Assets/seas0npass.ico"
+        Background="{DynamicResource BackgroundColor}">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Window.Styles>
+        <StyleInclude Source="avares://Seas0nPass/Styles/CommonStyles.axaml" />
+    </Window.Styles>
+
+    <Window.Resources>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVis" />
+        <conv:InverseBoolConverter x:Key="InverseBool" />
+    </Window.Resources>
+
+    <Panel>
+        <TransitioningContentControl Content="{Binding CurrentView}"
+                                     PageTransition="{x:Null}"
+                                     VerticalAlignment="Stretch"
+                                     HorizontalAlignment="Stretch" />
+    </Panel>
+</Window>

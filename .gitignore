@@ -1,0 +1,33 @@
+# Build outputs
+bin/
+obj/
+publish/
+
+# IDE
+.vs/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# User secrets
+*.user
+*.suo
+
+# Build artifacts
+*.dll
+*.exe
+*.pdb
+
+# Test results
+TestResults/
+
+# NuGet
+packages/
+*.nupkg

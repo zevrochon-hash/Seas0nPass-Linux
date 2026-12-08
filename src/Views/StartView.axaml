@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Seas0nPass.ViewModels"
+             x:Class="Seas0nPass.Views.StartView"
+             x:DataType="vm:StartViewModel">
+
+    <Design.DataContext>
+        <vm:StartViewModel />
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <StackPanel Margin="{DynamicResource DefaultMargin}" Spacing="16">
+            <!-- Header -->
+            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                <Image Source="/Assets/seas0npass.png" Width="64" Height="64" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Seas0nPass" Classes="Heading" />
+                    <TextBlock Text="Apple TV 2G Jailbreak Tool" Classes="Secondary" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Description -->
+            <Border Classes="Card">
+                <TextBlock Classes="Body" Text="Seas0nPass creates a custom jailbroken IPSW for the Apple TV 2G (black). Select a firmware version below to begin." />
+            </Border>
+
+            <!-- Firmware Selection -->
+            <Border Classes="Card">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Select Firmware Version" Classes="Heading" />
+                    
+                    <ComboBox ItemsSource="{Binding FirmwareVersions}"
+                              SelectedItem="{Binding SelectedFirmware, Mode=TwoWay}"
+                              DisplayMemberBinding="{Binding DisplayName}"
+                              HorizontalAlignment="Stretch"
+                              Margin="0,8,0,0" />
+
+                    <CheckBox Content="Use custom IPSW file" IsChecked="{Binding IsCustomIPSW, Mode=TwoWay}" Margin="0,8,0,0" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsCustomIPSW}" Margin="0,8,0,0">
+                        <TextBox Text="{Binding CustomIPSWPath, Mode=TwoWay}" 
+                                 Watermark="Path to custom IPSW file"
+                                 IsReadOnly="True"
+                                 Width="300" />
+                        <Button Content="Browse..." Command="{Binding BrowseCustomIPSW}" Classes="Secondary" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Tether Button -->
+            <Border Classes="Card" IsVisible="{Binding ShowTetherButton}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding IsTetherRequired, Converter={x:Static conv:StringToVisibilityConverter.Instance}, ConverterParameter='This firmware requires a tethered boot.'}" Classes="Secondary" TextWrapping="Wrap" />
+                    <Button Content="Tethered Boot" Command="{Binding TetherBoot}" Classes="Primary" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <!-- Actions -->
+            <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center" Margin="0,16,0,0">
+                <Button Content="Create IPSW" Command="{Binding CreateIPSW}" Classes="Primary" MinWidth="150" />
+                <Button Content="Check libimobiledevice" Command="{Binding DataContext.CheckITunesAsync, RelativeSource={RelativeSource AncestorType=Window}}" Classes="Secondary" MinWidth="150" />
+            </StackPanel>
+
+            <!-- Status -->
+            <TextBlock Text="{Binding StatusMessage}" Classes="Secondary" HorizontalAlignment="Center" Margin="0,16,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

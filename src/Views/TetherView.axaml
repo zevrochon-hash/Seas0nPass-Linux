@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Seas0nPass.ViewModels"
+             x:Class="Seas0nPass.Views.TetherView"
+             x:DataType="vm:TetherViewModel">
+
+    <Design.DataContext>
+        <vm:TetherViewModel />
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <StackPanel Margin="{DynamicResource DefaultMargin}" Spacing="16">
+            <!-- Header -->
+            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                <Button Content="← Back" Command="{Binding DataContext.GoToStart, RelativeSource={RelativeSource AncestorType=Window}}" Classes="Secondary" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Tethered Boot" Classes="Heading" />
+                    <TextBlock Text="Perform a tethered boot of your jailbroken Apple TV 2G" Classes="Secondary" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Instructions -->
+            <Border Classes="Card">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="When to Use Tethered Boot:" Classes="Heading" />
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="• After every reboot of the Apple TV" Classes="Body" />
+                        <TextBlock Text="• After power loss or unplugging" Classes="Body" />
+                        <TextBlock Text="• Required for firmware versions 4.3 and earlier" Classes="Body" />
+                    </StackPanel>
+                    <TextBlock Text="How to Tether Boot:" Classes="Heading" Margin="0,16,0,0" />
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="1. Connect Apple TV to power and USB" Classes="Body" />
+                        <TextBlock Text="2. Put Apple TV in DFU mode (MENU + PLAY/PAUSE for 7s)" Classes="Body" />
+                        <TextBlock Text="3. Click 'Start Tethered Boot' below" Classes="Body" />
+                        <TextBlock Text="4. Wait for boot to complete" Classes="Body" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Status -->
+            <Border Classes="Card">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Tether Status" Classes="Heading" />
+                    <TextBlock Text="{Binding TetherStatus}" Classes="Body" TextWrapping="Wrap" />
+                    
+                    <ProgressBar Value="{Binding ProgressValue}" Minimum="0" Maximum="100" Height="12" IsVisible="{Binding IsTethering}" />
+                    
+                    <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                        <Button Content="Start Tethered Boot" Command="{Binding StartTetherAsync}" Classes="Primary" IsEnabled="{Binding IsTethering, Converter={x:Static conv:InverseBoolConverter.Instance}}" MinWidth="180" />
+                        <Button Content="Check libimobiledevice" Command="{Binding DataContext.CheckITunesAsync, RelativeSource={RelativeSource AncestorType=Window}}" Classes="Secondary" MinWidth="150" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Complete -->
+            <Border Classes="Card" IsVisible="{Binding TetherComplete}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="✓ Tethered Boot Complete!" Classes="Heading" Foreground="{DynamicResource SuccessColor}" HorizontalAlignment="Center" />
+                    <TextBlock Text="Your Apple TV has booted successfully. You may now disconnect USB." Classes="Body" HorizontalAlignment="Center" TextWrapping="Wrap" />
+                    <Button Content="Done" Command="{Binding GoToStart}" Classes="Primary" HorizontalAlignment="Center" MinWidth="100" />
+                </StackPanel>
+            </Border>
+
+            <!-- Back button -->
+            <Button Content="← Back to Start" Command="{Binding GoToStart}" Classes="Secondary" HorizontalAlignment="Center" Margin="0,16,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

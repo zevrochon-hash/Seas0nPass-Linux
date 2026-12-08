@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Seas0nPass.ViewModels"
+             x:Class="Seas0nPass.Views.DownloadView"
+             x:DataType="vm:DownloadViewModel">
+
+    <Design.DataContext>
+        <vm:DownloadViewModel />
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <StackPanel Margin="{DynamicResource DefaultMargin}" Spacing="16">
+            <!-- Header -->
+            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                <Button Content="← Back" Command="{Binding DataContext.GoToStart, RelativeSource={RelativeSource AncestorType=Window}}" Classes="Secondary" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Downloading Firmware" Classes="Heading" />
+                    <TextBlock Text="{Binding SelectedFirmware.DisplayName}" Classes="Secondary" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Firmware Info -->
+            <Border Classes="Card" IsVisible="{Binding SelectedFirmware, Converter={x:Static conv:StringToVisibilityConverter.Instance}}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Firmware Details" Classes="Heading" />
+                    <Grid ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="4">
+                        <TextBlock Text="Version:" Grid.Row="0" Grid.Column="0" Classes="Secondary" />
+                        <TextBlock Text="{Binding SelectedFirmware.Version}" Grid.Row="0" Grid.Column="1" />
+                        <TextBlock Text="Build:" Grid.Row="1" Grid.Column="0" Classes="Secondary" />
+                        <TextBlock Text="{Binding SelectedFirmware.Build}" Grid.Row="1" Grid.Column="1" />
+                        <TextBlock Text="File:" Grid.Row="2" Grid.Column="0" Classes="Secondary" />
+                        <TextBlock Text="{Binding SelectedFirmware.FileName}" Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Progress -->
+            <Border Classes="Card" IsVisible="{Binding IsDownloading}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Download Progress" Classes="Heading" />
+                    <ProgressBar Value="{Binding ProgressValue}" Minimum="0" Maximum="100" Height="12" />
+                    <TextBlock Text="{Binding StatusMessage}" Classes="Secondary" HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="16">
+                        <TextBlock Text="{Binding BytesDownloaded, StringFormat='Downloaded: {0:N0} bytes'}" Classes="Secondary" />
+                        <TextBlock Text="{Binding TotalBytes, StringFormat='of {0:N0} bytes'}" Classes="Secondary" />
+                    </StackPanel>
+                    <Button Content="Cancel" Command="{Binding CancelDownload}" Classes="Danger" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <!-- Complete -->
+            <Border Classes="Card" IsVisible="{Binding DownloadComplete}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="✓ Download Complete!" Classes="Heading" Foreground="{DynamicResource SuccessColor}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding DownloadedFilePath, StringFormat='Saved to: {0}'}" Classes="Secondary" TextWrapping="Wrap" HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12">
+                        <Button Content="Continue to Patch" Command="{Binding DataContext.NavigateToPatch, RelativeSource={RelativeSource AncestorType=Window}}" Classes="Primary" MinWidth="150" />
+                        <Button Content="Open Folder" Command="{Binding OpenOutputFolder}" Classes="Secondary" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Error -->
+            <Border Classes="Card" IsVisible="{Binding IsDownloading, Converter={x:Static conv:InverseBoolConverter.Instance}}" IsVisible="{Binding DownloadComplete, Converter={x:Static conv:InverseBoolConverter.Instance}}" IsVisible="{Binding IsDownloading, Converter={x:Static conv:InverseBoolConverter.Instance}, ConverterParameter=error}">
+                <StackPanel Spacing="12" IsVisible="{Binding IsDownloading, Converter={x:Static conv:InverseBoolConverter.Instance}}">
+                    <TextBlock Text="✗ Download Failed" Classes="Heading" Foreground="{DynamicResource ErrorColor}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding StatusMessage}" Classes="Secondary" TextWrapping="Wrap" HorizontalAlignment="Center" />
+                    <Button Content="Retry" Command="{Binding RetryDownload}" Classes="Primary" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
